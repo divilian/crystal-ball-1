@@ -1,0 +1,158 @@
+% Portable accessibility support for the Crystal Ball textbook.
+% Used with pdfLaTeX on LaTeX 2025-11-01 and 2026-11-01.
+% No project Lua file and no backend marked-content normalization.
+% Load after amsmath, xcolor, fancyvrb, and hyperref; omit framed/colorframed.
+\AddToHook{env/Verbatim/before}{\par}
+\AddToHook{env/Verbatim/after}{\par}
+\providecommand{\CBCodeSmall}{\fontsize{9.25}{11.5}\selectfont}
+
+\ExplSyntaxOn
+% Current releases can retain floats at their source position. The older
+% public API can instead release their structures at chapter boundaries.
+% No internal float-state variables are modified.
+\cs_new_protected:Npn \cb_float_flush_chapter:
+  {\par\tagtool{flush-floats=chapter}}
+\cs_new_protected:Npn \cb_float_chapter_setup:
+  {
+    \keys_if_exist:nnTF {tag/tool}{flush-floats}
+      {
+        \AddToHook{cmd/chapter/before}[crystalball/floats]
+          {\cb_float_flush_chapter:}
+        \PackageWarningNoLine{crystalball}
+          {Float~structures~use~chapter-end~reading~order~on~this~LaTeX~release}
+      }
+      {
+        \PackageError{crystalball}{Supported~float~tagging~interface~missing}
+          {Use~LaTeX~2025-11-01~or~later~with~its~matching~latex-lab~bundle.}
+      }
+  }
+\keys_if_exist:nnTF {__tag/setup}{float/here}
+  {\tagpdfsetup{float/here=true}}
+  {\cb_float_chapter_setup:}
+
+% Preserve authored mathematical descriptions. This interface exists in the
+% supported old/new latex-lab implementations; fail visibly if absent.
+\cs_if_exist:NF \l__math_content_template_tl
+  {\PackageError{crystalball}{Required~math~alternative~interface~missing}
+     {Use~a~supported~LaTeX~2025-11-01~or~2026-11-01~tagging~installation.}}
+\NewDocumentCommand{\CBMath}{m m}
+  {\group_begin:\tl_set:Nn\l__math_content_template_tl{#1}#2\group_end:}
+
+% Use tagpdf's public artifact-group interface for decoration only. No real
+% text, list item, or Formula is passed through this command.
+\cs_new_protected:Npn \cb_decoration:n #1
+  {\tag_mc_artifact_group_begin:n{}#1\tag_mc_artifact_group_end:}
+
+% The standard book footnote separator is decorative. It is drawn in the
+% output routine, where tagpdf's current document state may already refer
+% to later content. Public PDF delimiters mark only this rule as Artifact
+% without pushing/popping the document's marked-content state.
+\AddToHook{cmd/footnoterule/before}[crystalball/footnote-rule]
+  {\pdf_bmc:n{Artifact}}
+\AddToHook{cmd/footnoterule/after}[crystalball/footnote-rule]
+  {\pdf_emc:}
+
+% Six existing short callouts need no page splitting. Their native minipage
+% structure contains the live text; the border/background is painted
+% separately as an artifact. The content box is shipped exactly once.
+\box_new:N \l_cb_callout_box
+\dim_new:N \l_cb_callout_padding_dim
+\dim_new:N \l_cb_callout_rule_dim
+\dim_new:N \l_cb_callout_content_width_dim
+\skip_new:N \l_cb_callout_parskip_skip
+\dim_set:Nn \l_cb_callout_padding_dim {9pt}
+\dim_set:Nn \l_cb_callout_rule_dim {.4pt}
+\cs_new_protected:Npn \cb_callout:nn #1#2
+  {
+    \par\addvspace{\topsep}
+    \group_begin:
+    \tagpdfparaOff
+    \skip_set:Nn \l_cb_callout_parskip_skip {\parskip}
+    \dim_set:Nn \l_cb_callout_content_width_dim {\linewidth}
+    \str_if_eq:nnT {#1}{framed}
+      {\dim_sub:Nn \l_cb_callout_content_width_dim
+        {2\l_cb_callout_padding_dim+2\l_cb_callout_rule_dim}}
+    \hbox_set:Nn \l_cb_callout_box
+      {
+        \begin{minipage}{\dim_use:N\l_cb_callout_content_width_dim}
+          \tagpdfparaOn
+          \parskip=\l_cb_callout_parskip_skip
+          #2\par
+        \end{minipage}
+      }
+    \dim_compare:nNnT
+      {\box_ht:N\l_cb_callout_box+\box_dp:N\l_cb_callout_box
+       +2\l_cb_callout_padding_dim+2\l_cb_callout_rule_dim}
+      >{\textheight}
+      {\PackageError{crystalball}{Callout~is~too~tall~for~one~page}
+        {These~portable~callouts~are~unbreakable.~Shorten~or~split~this~callout.}}
+    \noindent
+    \str_if_eq:nnTF {#1}{shaded}
+      {
+        \cb_decoration:n
+          {\rlap{
+             \kern-\l_cb_callout_padding_dim
+             \color{shadecolor}
+             \vrule width\dimexpr\box_wd:N\l_cb_callout_box
+                                  +2\l_cb_callout_padding_dim\relax
+                    height\dimexpr\box_ht:N\l_cb_callout_box
+                                   +\l_cb_callout_padding_dim\relax
+                    depth\dimexpr\box_dp:N\l_cb_callout_box
+                                  +\l_cb_callout_padding_dim\relax}}
+        \box_use_drop:N \l_cb_callout_box
+      }
+      {
+        \cb_decoration:n
+          {\rlap{
+             \fboxsep=\l_cb_callout_padding_dim
+             \fboxrule=\l_cb_callout_rule_dim
+             \fbox{\rule[-\box_dp:N\l_cb_callout_box]{0pt}
+                       {\dimexpr\box_ht:N\l_cb_callout_box
+                                +\box_dp:N\l_cb_callout_box\relax}
+                    \kern\box_wd:N\l_cb_callout_box}}}
+        \kern\dimexpr\l_cb_callout_padding_dim+\l_cb_callout_rule_dim\relax
+        \box_use_drop:N \l_cb_callout_box
+        \kern\dimexpr\l_cb_callout_padding_dim+\l_cb_callout_rule_dim\relax
+      }
+    \par
+    \group_end:
+    \addvspace{\topsep}
+  }
+\NewDocumentEnvironment{shaded}{+b}{\cb_callout:nn{shaded}{#1}}{}
+\NewDocumentEnvironment{framed}{+b}{\cb_callout:nn{framed}{#1}}{}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\CBMath#1#2{#1}}
+% Stock fancyvrb tagging is deliberately retained. Blank code lines are kept
+% as formatting; this compatibility edition does not polish empty fragments.
+
+% Guarded adaptation of the standard kernel table-rule commands.
+% Only the decorative rule is an Artifact; cell text stays live.
+\makeatletter
+\ExplSyntaxOn
+\def \cb_expected_hline:
+  {\noalign{\ifnum0=`}\fi\hrule \@height \arrayrulewidth \futurelet
+   \reserved@a\@xhline}
+\cs_if_eq:NNTF \hline \cb_expected_hline:
+  {
+    \cs_set:Npn \hline
+      {\noalign{\ifnum0=`}\fi
+       \cb_decoration:n{\hrule\@height\arrayrulewidth}
+       \futurelet\reserved@a\@xhline}
+  }
+  {\PackageError{crystalball}{Unexpected~table~rule~implementation}
+     {The~portable~table~rule~adaptation~expects~the~standard~LaTeX~hline.}}
+\AddToHook{cmd/vline/before}[crystalball/table-rule]
+  {\tag_mc_artifact_group_begin:n{}}
+\AddToHook{cmd/vline/after}[crystalball/table-rule]
+  {\tag_mc_artifact_group_end:}
+\ExplSyntaxOff
+\makeatother
+
+% Keep a framed verbatim top edge with its first real code line.
+% The LaTeX command hook is public; existence of the fancyvrb target is checked.
+\makeatletter
+\@ifundefined{FV@ListProcessLine@i}
+  {\PackageError{crystalball}{Unsupported fancyvrb first-line interface}{Use a supported fancyvrb version.}}
+  {\AddToHook{cmd/FV@ListProcessLine@i/before}[crystalball/code-frame]{%
+     \ifx\FV@BeginListFrame\relax\else\penalty\@M\fi}}
+\makeatother
