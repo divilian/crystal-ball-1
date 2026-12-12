@@ -6,11 +6,11 @@ import io
 
 my_first_data_frame = pd.read_csv(io.StringIO('''
 person,age,gender,height,instrument
-Dad,50,M,73,piano
-Mom,49,F,66,flute
-Lizzy,19,F,63,guitar
-TJ,18,M,71,trombone
-Johnny,15,M,69,euphonium
+Dad,56,M,73,piano
+Mom,55,F,66,flute
+Lizzy,25,F,63,guitar
+TJ,23,M,71,trombone
+Marina,21,F,72,euphonium
 ''')).set_index('person')
 
 print(my_first_data_frame)

@@ -5,7 +5,7 @@ import scipy.stats
 
 NUM_PEEPS = 5000
 
-genders = np.random.choice(['male','female','other'],p=[.489,.509,.002],
+genders = np.random.choice(['male','female','nonbinary'],p=[.489,.509,.002],
     size=NUM_PEEPS)
 followers = np.round(np.where(genders == "male", 
     np.random.exponential(9, size=NUM_PEEPS),

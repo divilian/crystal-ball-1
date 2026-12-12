@@ -1,7 +1,7 @@
 gender,salary,color,followers
 male,54.94,purple,26
 male,60.08,red,22
-male,9.47,blue,27
+nonbinary,9.47,blue,27
 female,72.48,purple,22
 male,37.62,red,13
 male,62.24,blue,14
@@ -27,7 +27,7 @@ male,60.82,blue,15
 male,50.68,blue,29
 male,23.66,blue,18
 male,28.94,blue,16
-male,43.43,purple,14
+nonbinary,43.43,purple,14
 male,56.91,blue,14
 male,29.05,blue,18
 male,52.4,blue,14
@@ -83,7 +83,7 @@ female,46.2,green,31
 male,55.61,blue,26
 male,74.38,blue,20
 male,75.18,yellow,28
-male,10.6,blue,29
+nonbinary,10.6,blue,29
 male,23.73,blue,26
 male,65.72,blue,23
 male,76.45,blue,18
@@ -122,8 +122,8 @@ female,78.56,yellow,19
 male,67.32,blue,13
 female,71.43,yellow,43
 male,30.39,purple,32
-male,50.94,red,29
-male,31.97,red,15
+nonbinary,50.94,red,29
+nonbinary,31.97,red,15
 male,45.32,red,21
 male,32.13,yellow,17
 male,66.15,blue,29
@@ -1213,7 +1213,7 @@ male,40.4,blue,37
 female,44.85,red,29
 male,54.5,red,17
 female,93.0,purple,27
-other,43.41,yellow,14
+nonbinary,43.41,yellow,14
 male,61.44,yellow,27
 female,110.67,pink,24
 female,0.0,pink,38
@@ -1594,7 +1594,7 @@ female,44.5,yellow,19
 male,58.88,red,15
 female,54.67,purple,18
 male,60.88,purple,15
-other,73.47,green,19
+nonbinary,73.47,green,19
 male,74.33,blue,35
 female,47.89,pink,25
 female,50.19,purple,21
@@ -1917,7 +1917,7 @@ male,67.22,blue,17
 male,29.6,red,25
 male,90.56,blue,19
 female,20.12,purple,22
-other,36.85,green,28
+nonbinary,36.85,green,28
 male,18.57,yellow,21
 female,65.06,purple,23
 male,31.92,red,22
@@ -2044,7 +2044,7 @@ female,50.89,purple,20
 female,51.13,pink,33
 female,35.88,purple,17
 male,16.34,blue,50
-other,38.37,purple,14
+nonbinary,38.37,purple,14
 male,25.49,blue,19
 male,48.0,red,14
 female,19.21,pink,20
@@ -3204,7 +3204,7 @@ female,45.45,purple,16
 female,88.01,purple,21
 male,18.6,purple,25
 male,22.33,blue,13
-other,83.94,blue,49
+nonbinary,83.94,blue,49
 male,36.88,blue,22
 male,31.55,blue,14
 male,1.39,red,22
@@ -3365,7 +3365,7 @@ female,83.44,yellow,55
 female,60.13,green,21
 male,23.52,blue,24
 male,86.39,blue,54
-other,11.24,pink,17
+nonbinary,11.24,pink,17
 male,30.54,blue,13
 female,20.78,blue,41
 male,21.39,blue,26
@@ -3614,7 +3614,7 @@ male,36.75,blue,18
 male,64.38,yellow,21
 female,46.63,blue,28
 male,50.94,blue,14
-other,58.8,pink,27
+nonbinary,58.8,pink,27
 male,21.76,blue,17
 male,74.43,blue,17
 male,45.9,blue,15
@@ -3895,7 +3895,7 @@ male,25.1,yellow,19
 female,0.0,purple,18
 female,54.71,green,21
 female,54.92,red,21
-other,47.36,red,15
+nonbinary,47.36,red,15
 male,53.05,purple,19
 female,67.13,purple,38
 male,17.48,purple,17
@@ -4469,7 +4469,7 @@ female,38.86,green,21
 male,73.42,blue,32
 female,45.39,pink,19
 female,43.35,pink,15
-other,34.7,purple,22
+nonbinary,34.7,purple,22
 male,43.44,purple,25
 female,6.24,green,21
 female,19.69,purple,21
@@ -4743,7 +4743,7 @@ female,74.42,yellow,14
 female,52.28,purple,58
 male,0.0,purple,14
 male,13.27,yellow,17
-female,63.19,pink,16
+nonbinary,63.19,pink,16
 female,52.18,purple,17
 male,81.14,yellow,38
 female,111.69,green,43
@@ -4751,7 +4751,7 @@ male,21.01,red,38
 female,31.08,purple,13
 male,74.83,blue,14
 female,44.63,red,18
-other,59.43,yellow,24
+nonbinary,59.43,yellow,24
 female,71.64,blue,20
 female,70.63,purple,31
 male,79.93,yellow,28
@@ -4763,7 +4763,7 @@ female,46.22,pink,31
 male,57.61,yellow,18
 male,72.29,purple,25
 female,29.16,yellow,19
-female,72.34,pink,30
+nonbinary,72.34,pink,30
 female,66.87,pink,20
 male,39.64,blue,28
 female,24.71,purple,41
@@ -4813,11 +4813,11 @@ female,94.59,purple,23
 male,60.2,blue,23
 male,32.5,red,34
 male,68.58,blue,21
-female,89.17,purple,25
+nonbinary,89.17,purple,25
 female,62.75,purple,22
 female,48.08,green,20
 male,58.84,blue,14
-female,37.72,red,22
+nonbinary,37.72,red,22
 female,16.09,purple,27
 male,4.82,blue,38
 female,59.1,pink,17
@@ -4869,8 +4869,8 @@ male,61.21,blue,25
 female,59.71,yellow,14
 female,59.09,pink,16
 female,26.54,yellow,24
-female,41.48,purple,19
-female,44.55,pink,31
+nonbinary,41.48,purple,19
+nonbinary,44.55,pink,31
 male,15.62,purple,14
 female,0.78,purple,25
 female,13.87,red,13
@@ -4995,7 +4995,7 @@ female,52.98,purple,31
 female,78.02,pink,18
 female,56.69,purple,32
 male,40.37,red,14
-male,60.11,blue,31
+nonbinary,60.11,blue,31
 male,61.88,blue,39
 male,19.16,purple,19
 female,31.29,blue,14
